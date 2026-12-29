@@ -48,10 +48,10 @@ final class CorpusTests: XCTestCase {
             }
         }
 
-        // Measured: ImageIO will *write* a DDS and then decline to report the
-        // dimensions of what it wrote. Asserted rather than tolerated, so the
-        // day it changes this test says so.
-        XCTAssertEqual(unread, ["com.microsoft.dds"], "the set of write-only formats has changed")
+        // Before macOS 27.3 ImageIO would *write* a DDS and then decline to
+        // report the dimensions of what it wrote. Asserted, so the day this
+        // changes again the test says so.
+        XCTAssertEqual(unread, [], "the set of write-only formats has changed")
     }
 
     /// Which image formats actually preserve EXIF, measured rather than assumed.

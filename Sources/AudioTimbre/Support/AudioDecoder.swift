@@ -51,7 +51,8 @@ public enum AudioDecoder {
         let format = file.processingFormat
         let frames = AVAudioFrameCount(file.length)
         guard frames > 0 else { throw AudioTimbreError.emptyAudio(url) }
-        guard let buffer = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: frames) else {
+        // Spare room: a read into a buffer of exactly the file's length can stop short of the end of 32-bit float mono files.
+        guard let buffer = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: frames + 4096) else {
             throw AudioTimbreError.cannotDecode(url, underlying: "could not allocate a \(frames)-frame buffer")
         }
 
